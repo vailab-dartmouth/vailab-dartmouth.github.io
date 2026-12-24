@@ -70,6 +70,16 @@
         sp.className = img.className; sp.dataset.c = img.dataset.c; sp.textContent = img.dataset.ini; img.replaceWith(sp);
       } else { img.parentElement.classList.add('missing'); img.remove(); }
     }, { once: true }));
+    // Size each thumbnail box to its own picture so nothing is cropped (clamped so extreme shapes stay reasonable)
+    const fitBox = (el, w, h) => { if (w && h) el.parentElement.style.aspectRatio = Math.min(3, Math.max(0.6, w / h)); };
+    root.querySelectorAll('.media img').forEach(img => {
+      const go = () => fitBox(img, img.naturalWidth, img.naturalHeight);
+      img.complete && img.naturalWidth ? go() : img.addEventListener('load', go, { once: true });
+    });
+    root.querySelectorAll('.media video').forEach(v => {
+      const go = () => fitBox(v, v.videoWidth, v.videoHeight);
+      v.readyState >= 1 ? go() : v.addEventListener('loadedmetadata', go, { once: true });
+    });
     const vids = root.querySelectorAll('video');
     if (!vids.length) return;
     const tryPlay = v => { const pr = v.play(); if (pr && pr.catch) pr.catch(() => { v.controls = true; }); };  // browser refused: let the visitor press play

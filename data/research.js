@@ -14,7 +14,7 @@
 window.RESEARCH = [
   { title: "AtlasVid: Efficient Ultra-High-Resolution Long Video Generation via Decoupled Global-Local Modeling",
     venue: "NeurIPS", year: 2026,
-    authors: "Ziyang Mai*, Yuyao Zhang*, Yu-Wing Tai",
+    authors: "Ziyang Mai*, Yuyao Zhang*, Yu-Wing Tai (* equal contribution)",
     summary: "60x faster 4K video generation on 2 GPUs, up to 161 frames, with models trained only at 720p and scaled to 4K and beyond.",
     image: "research/AltasVid.jpg", paper: "https://arxiv.org/abs/2605.16649", project: "https://ziyang1106.github.io/AtlasVid/",
     code: "ziyang1106/AtlasVid", video: "https://youtu.be/D_3u87mc6FY" },
