@@ -1,0 +1,215 @@
+/* Visual AI Lab site: shared header/footer and page renderers.
+   Students: you normally never need to edit this file. Content lives in /data. */
+(function () {
+  'use strict';
+  const L = window.LAB || {};
+  const page = document.body.dataset.page || '';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r) => (r || document).querySelector(s);
+
+  /* ---------- helpers ---------- */
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const isExt = u => /^https?:/i.test(u);
+  const ok = u => !/^\s*(javascript|data|vbscript):/i.test(u);
+  const tgt = u => (isExt(u) ? ' target="_blank" rel="noopener"' : '');
+  const a = (text, url) => `<a href="${esc(url)}"${tgt(url)}>${esc(text)}</a>`;
+
+  // Tiny markdown: [text](url), **bold**, *italic*
+  function md(s) {
+    if (!s) return '';
+    let t = esc(s);
+    t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, txt, u) => {
+      const raw = u.replace(/&amp;/g, '&');
+      return ok(raw) ? `<a href="${esc(raw)}"${tgt(raw)}>${txt}</a>` : txt;
+    });
+    return t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>');
+  }
+  const initials = n => n.split(/\s+/).filter(Boolean).map(w => w[0]).filter((c, i, arr) => i === 0 || i === arr.length - 1).join('').toUpperCase();
+  const slug = n => n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const photoOf = p => p.photo || `images/people/${slug(p.name)}.jpg`;
+  const hue = n => [...n].reduce((h, c) => h + c.charCodeAt(0), 0) % 4;
+
+  /* ---------- header / footer ---------- */
+  const NAV = [['Research', 'research.html'], ['People', 'people.html'], ['Teaching', 'teaching.html'], ['Join', 'join.html']];
+
+  function mark() {
+    const ops = [.18, .32, .5, .32, .55, .8, .5, .8, 1];
+    const r = ops.map((o, i) => `<rect x="${(i % 3) * 9}" y="${Math.floor(i / 3) * 9}" width="8" height="8" rx="1" fill="${i === 8 ? '#8F7BFF' : 'currentColor'}" opacity="${o}"/>`).join('');
+    return `<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">${r}</svg>`;
+  }
+
+  const head = $('#site-header');
+  if (head) {
+    head.className = 'site-header';
+    head.innerHTML = `<div class="wrap">
+      <a class="brand" href="index.html">${mark()}<span>${esc(L.name)}</span></a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Main">${NAV.map(([t, u]) => `<a href="${u}"${u.replace('.html', '') === page ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+    </div>`;
+    const btn = $('.menu-btn', head), nav = $('#nav', head);
+    btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+  }
+
+  const foot = $('#site-footer');
+  if (foot) {
+    foot.className = 'site-footer';
+    foot.innerHTML = `<div class="wrap">
+      <p>© ${new Date().getFullYear()} ${esc(L.name)}, ${esc(L.affiliation)}</p>
+      <nav aria-label="Footer">
+        ${a('Dartmouth College', 'https://www.dartmouth.edu/')}
+        ${a('Dartmouth CS', 'https://cs.dartmouth.edu/')}
+        ${L.scholar ? a('Google Scholar', L.scholar) : ''}
+      </nav></div>`;
+  }
+
+  /* ---------- media wiring (images, videos) ---------- */
+  function wireMedia(root) {
+    root.querySelectorAll('img').forEach(img => img.addEventListener('error', () => {
+      if (img.dataset.ini) { // person photo missing: fall back to initials
+        const sp = document.createElement('span');
+        sp.className = img.className; sp.dataset.c = img.dataset.c; sp.textContent = img.dataset.ini; img.replaceWith(sp);
+      } else { img.parentElement.classList.add('missing'); img.remove(); }
+    }, { once: true }));
+    const vids = root.querySelectorAll('video');
+    if (!vids.length) return;
+    vids.forEach(v => v.addEventListener('error', () => { v.parentElement.classList.add('missing'); v.remove(); }, { once: true, capture: true }));
+    if (reduce || !('IntersectionObserver' in window)) { vids.forEach(v => { v.controls = true; }); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: .35 });
+    vids.forEach(v => io.observe(v));
+  }
+
+  /* ---------- news ---------- */
+  function renderNews(root, limit) {
+    const items = window.NEWS || [];
+    const li = (n, i) => `<li${i >= limit ? ' class="extra" hidden' : ''}>
+      <span class="tag${/^paper/i.test(n.tag || '') ? ' is-paper' : ''}">${esc(n.tag || '')}</span>
+      <div><p>${md(n.text)}</p>${n.items && n.items.length ? `<ul>${n.items.map(x => `<li>${md(x)}</li>`).join('')}</ul>` : ''}</div></li>`;
+    root.innerHTML = `<ul class="news">${items.map(li).join('')}</ul>` +
+      (items.length > limit ? '<button class="more" aria-expanded="false">Show older news</button>' : '');
+    const b = $('.more', root);
+    if (b) b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') === 'true';
+      root.querySelectorAll('li.extra').forEach(e => { e.hidden = open; });
+      b.setAttribute('aria-expanded', !open);
+      b.textContent = open ? 'Show older news' : 'Show fewer';
+    });
+  }
+
+  /* ---------- research ---------- */
+  function paperHTML(p) {
+    const m = p.teaser
+      ? `<video muted loop playsinline preload="none"${p.image ? ` poster="${esc(p.image)}"` : ''}><source src="${esc(p.teaser)}" type="video/mp4"></video>`
+      : p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : '';
+    const links = [];
+    if (p.paper) links.push(['Paper', p.paper]);
+    if (p.project) links.push(['Project', p.project]);
+    if (p.code) links.push(['Code', 'https://github.com/' + p.code]);
+    if (p.video) links.push(['Video', p.video]);
+    (p.extra || []).forEach(x => links.push([x.label, x.url]));
+    return `<article class="paper" data-year="${esc(p.year)}">
+      <div class="media${m ? '' : ' none'}">${m}</div>
+      <div><h3>${esc(p.title)}</h3>
+        <p class="venue">${esc(p.venue)} ${esc(p.year)}</p>
+        <p class="authors">${esc(p.authors)}</p>
+        <p class="blurb">${md(p.summary)}</p>
+        <p class="links">${links.map(([t, u]) => a(t, u)).join('')}</p></div></article>`;
+  }
+  function renderPapers(root, list) { root.innerHTML = list.map(paperHTML).join(''); wireMedia(root); }
+
+  /* ---------- people ---------- */
+  const ROLES = [['postdoc', 'Postdocs'], ['phd', 'Ph.D. students'], ['ms', 'M.S. students'], ['undergrad', 'Undergraduate researchers'], ['visitor', 'Visitors']];
+  const ROLE_LABEL = { postdoc: 'Postdoc', phd: 'Ph.D.', ms: 'M.S.', undergrad: 'Undergraduate', visitor: 'Visitor' };
+  const nameHTML = p => (p.url ? a(p.name, p.url) : esc(p.name));
+  const thesisHTML = p => p.thesis ? `Thesis${p.thesis.honors ? ' (' + esc(p.thesis.honors) + ')' : ''}: ${p.thesis.url ? a(p.thesis.title, p.thesis.url) : esc(p.thesis.title)}` : '';
+
+  const avatarHTML = p => `<img class="avatar" src="${esc(photoOf(p))}" alt="" loading="lazy" data-ini="${esc(initials(p.name))}" data-c="${hue(p.name)}">`;
+  function personHTML(p) {
+    const av = avatarHTML(p);
+    return `<div class="person">${av}<div>
+      <div class="name">${nameHTML(p)}</div>
+      ${p.years ? `<p class="sub">${esc(p.years)}</p>` : ''}
+      ${p.note ? `<p class="sub">${md(p.note)}</p>` : ''}
+      ${p.thesis ? `<p class="thesis">${thesisHTML(p)}</p>` : ''}</div></div>`;
+  }
+  function alumniHTML(p) {
+    const years = [p.role ? ROLE_LABEL[p.role] : '', p.years].filter(Boolean).join(', ');
+    return `<li><div class="who">${avatarHTML(p)}<div class="name">${nameHTML(p)}${years ? `<span class="years">${esc(years)}</span>` : ''}</div></div>
+      <div><p class="now">${md(p.now || '')}</p>${p.thesis ? `<span class="thesis">${thesisHTML(p)}</span>` : ''}${p.note ? `<span class="thesis">${md(p.note)}</span>` : ''}</div></li>`;
+  }
+  function renderPeople() {
+    const root = $('#people'); if (!root) return;
+    const all = window.PEOPLE || [];
+    const cur = all.filter(p => !p.alumni), past = all.filter(p => p.alumni);
+    const pi = L.pi || {};
+    let html = `<div class="pi">
+      ${pi.photo ? `<img class="avatar" src="${esc(pi.photo)}" alt="${esc(pi.name)}" data-ini="${esc(initials(pi.name || ''))}" data-c="0">` : `<span class="avatar" data-c="0">${esc(initials(pi.name || ''))}</span>`}
+      <div><h2>${esc(pi.name)}</h2><p class="title">${esc(pi.title)}</p>
+        ${pi.summary ? `<p class="summary">${md(pi.summary)}</p>` : ''}
+        ${(pi.topics || []).length ? `<div class="topics"><span class="topics-h">Research interests</span><ul>${pi.topics.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
+        ${(pi.bio || []).length ? `<details class="bio"><summary>Bio</summary>${pi.bio.map(t => `<p>${md(t)}</p>`).join('')}</details>` : ''}
+        <p class="links">${(pi.links || []).map(l => a(l.label, l.url)).join('')}</p></div></div>`;
+    ROLES.forEach(([k, label]) => {
+      const g = cur.filter(p => p.role === k);
+      if (g.length) html += `<section class="group"><h3>${label}</h3><div class="people-grid">${g.map(personHTML).join('')}</div></section>`;
+    });
+    if (past.length) html += `<section class="group"><h3>Alumni</h3><ul class="alumni">${past.map(alumniHTML).join('')}</ul></section>`;
+    root.innerHTML = html;
+    wireMedia(root);
+  }
+
+  /* ---------- teaching ---------- */
+  function renderTeaching() {
+    const root = $('#courses'); if (!root) return;
+    root.innerHTML = (window.COURSES || []).map(c => {
+      const links = [];
+      if (c.url) links.push(['Course page', c.url]);
+      (c.links || []).forEach(l => links.push([l.label, l.url]));
+      const ex = (c.extras || []).length
+        ? `<details><summary>${esc(c.extrasTitle || 'More')}</summary><dl>${c.extras.map(g => `<dt>${esc(g.label)}</dt><dd>${g.links.map(l => a(l.text, l.url)).join('')}</dd>`).join('')}</dl></details>` : '';
+      return `<article class="course">
+        <div class="media${c.image ? '' : ' none'}">${c.image ? `<img src="${esc(c.image)}" alt="" loading="lazy">` : ''}</div>
+        <div><h3>${esc(c.code)}: ${esc(c.title)}</h3>
+          <p class="term">${esc(c.term)}${c.instructors ? ', with ' + esc(c.instructors) : ''}</p>
+          <p class="links">${links.map(([t, u]) => a(t, u)).join('')}</p>${ex}</div></article>`;
+    }).join('');
+    wireMedia(root);
+  }
+
+  /* ---------- join / contact ---------- */
+  function renderJoin() {
+    const root = $('#join'); if (!root) return;
+    root.innerHTML = `<div class="prose">${(L.join || []).map(t => `<p>${md(t)}</p>`).join('')}</div>
+      <dl class="contact">
+        <dt>Email</dt><dd>${(L.emails || []).map(e => a(e, 'mailto:' + e)).join('<br>')}</dd>
+        <dt>Office</dt><dd>${esc(L.office)}</dd>
+        <dt>Publications</dt><dd>${a('Google Scholar', L.scholar)}</dd></dl>`;
+  }
+
+  /* ---------- page wiring ---------- */
+  const research = window.RESEARCH || [];
+
+  if (page === 'home') {
+    const h1 = $('.hero h1'); if (h1) h1.textContent = L.name;
+    const tag = $('#hero-tag'); if (tag) tag.textContent = L.tagline;
+    const intro = $('#intro');
+    if (intro) intro.innerHTML = `<p class="lead">${md(L.intro)}</p><div class="focus">${(L.focus || []).map(f => `<div class="focus-item"><h3>${esc(f.title)}</h3><p>${md(f.text)}</p></div>`).join('')}</div>`;
+    const news = $('#news'); if (news) renderNews(news, 6);
+  }
+
+  if (page === 'research') {
+    const root = $('#papers'), bar = $('#years');
+    const years = [...new Set(research.map(p => p.year))].sort((x, y) => y - x);
+    bar.innerHTML = ['All', ...years].map((y, i) => `<button class="chip" aria-pressed="${i === 0}" data-y="${y}">${y}</button>`).join('');
+    const draw = y => renderPapers(root, y === 'All' ? research : research.filter(p => String(p.year) === String(y)));
+    draw('All');
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      bar.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+      draw(b.dataset.y);
+    });
+  }
+
+  if (page === 'people') renderPeople();
+  if (page === 'teaching') renderTeaching();
+  if (page === 'join') renderJoin();
+})();
