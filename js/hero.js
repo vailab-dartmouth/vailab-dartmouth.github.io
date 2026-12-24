@@ -160,7 +160,7 @@
     .map(p => ({ id: ytId(p.video), p })).filter(c => c.id);
   const saveData = navigator.connection && navigator.connection.saveData;
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  let bag = [], lastId = null, player = null, errors = 0, userPaused = false, scheduled = false, watchdog = 0, curClip = null;
+  let bag = [], lastId = null, player = null, errors = 0, userPaused = false, scheduled = false, watchdog = 0, curClip = null, soundOn = false;
   const log = (...a) => console.log('[hero-video]', ...a);
 
   function nextClip() {
@@ -177,13 +177,13 @@
     const url = c.p.project || c.p.paper;
     root.hidden = false;
     root.innerHTML = `<span>Now playing: ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name)}, ${esc(c.p.venue)} ${esc(c.p.year)}</span>` +
-      `<span class="ctl"><button type="button" data-a="next">Next video</button><button type="button" data-a="pause">${userPaused ? 'Play' : 'Pause'}</button></span>`;
+      `<span class="ctl"><button type="button" data-a="next">Next video</button><button type="button" data-a="pause">${userPaused ? 'Play' : 'Pause'}</button><button type="button" data-a="sound">${soundOn ? 'Mute' : 'Unmute'}</button></span>`;
     root.classList.toggle('blocked', userPaused && !hero.classList.contains('video-on'));
   }
   function fit() {
     const f = hero.querySelector('.hero-video iframe'); if (!f) return;
     const W = hero.clientWidth, H = hero.clientHeight;
-    const w = Math.max(W, H * 16 / 9) * 1.08;        // "cover" any screen shape, with a little crop margin
+    const w = Math.min(W, H * 16 / 9);               // fit the whole 16:9 frame: nothing is cropped
     f.style.width = w + 'px'; f.style.height = (w * 9 / 16) + 'px';
   }
   // If the video has not started a few seconds after loading, retry once; if the browser still refuses
@@ -193,6 +193,7 @@
     watchdog = setTimeout(() => {
       if (!bannerVisible) return;
       log('not playing yet, retrying');
+      if (soundOn) { soundOn = false; try { player.mute(); } catch (e) {} if (curClip) caption(curClip); }   // sound may be what the browser refused
       try { player.playVideo(); } catch (e) {}
       watchdog = setTimeout(() => { if (bannerVisible) needGesture(); }, 3000);
     }, 3500);
@@ -214,6 +215,7 @@
     if (st === 5) { try { player.playVideo(); } catch (err) {} }   // cued but not started
     if (st === 1) {                                   // playing: fade video in, banner out
       clearTimeout(watchdog); errors = 0; userPaused = false; fit();
+      try { soundOn ? player.unMute() : player.mute(); } catch (err) {}
       if (curClip) caption(curClip);
       hero.classList.add('video-on'); bannerVisible = false;
     } else if (st === 0) {                            // ended: fade back to banner, then next clip
@@ -241,6 +243,11 @@
   if (root) root.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !player) return;
     if (b.dataset.a === 'next') { playNext(); }
+    else if (b.dataset.a === 'sound') {
+      soundOn = !soundOn;
+      try { if (soundOn) { player.unMute(); player.setVolume(100); } else player.mute(); } catch (err) {}
+      b.textContent = soundOn ? 'Mute' : 'Unmute';
+    }
     else if (b.dataset.a === 'pause') {
       userPaused = !userPaused;
       userPaused ? player.pauseVideo() : player.playVideo();

@@ -72,9 +72,15 @@
     }, { once: true }));
     const vids = root.querySelectorAll('video');
     if (!vids.length) return;
-    vids.forEach(v => v.addEventListener('error', () => { v.parentElement.classList.add('missing'); v.remove(); }, { once: true, capture: true }));
-    if (reduce || !('IntersectionObserver' in window)) { vids.forEach(v => { v.controls = true; }); return; }
-    const io = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: .35 });
+    const tryPlay = v => { const pr = v.play(); if (pr && pr.catch) pr.catch(() => { v.controls = true; }); };  // browser refused: let the visitor press play
+    vids.forEach(v => {
+      v.muted = true; v.defaultMuted = true; v.playsInline = true;   // set as properties too: the HTML attribute alone is not always honoured
+      v.addEventListener('error', () => { if (v.poster) { v.controls = false; } else { v.parentElement.classList.add('missing'); v.remove(); } }, { once: true });
+      v.addEventListener('click', () => { v.paused ? tryPlay(v) : v.pause(); });
+    });
+    if (reduce) { vids.forEach(v => { v.autoplay = false; v.pause(); v.controls = true; }); return; }
+    if (!('IntersectionObserver' in window)) { vids.forEach(tryPlay); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? tryPlay(e.target) : e.target.pause(); }), { threshold: .25 });
     vids.forEach(v => io.observe(v));
   }
 
@@ -98,7 +104,7 @@
   /* ---------- research ---------- */
   function paperHTML(p) {
     const m = p.teaser
-      ? `<video muted loop playsinline preload="none"${p.image ? ` poster="${esc(p.image)}"` : ''}><source src="${esc(p.teaser)}" type="video/mp4"></video>`
+      ? `<video src="${esc(p.teaser)}" muted loop playsinline autoplay preload="metadata"${p.image ? ` poster="${esc(p.image)}"` : ''}></video>`
       : p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : '';
     const links = [];
     if (p.paper) links.push(['Paper', p.paper]);
