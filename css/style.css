@@ -116,7 +116,7 @@ h3 { font-family: var(--f-display); letter-spacing: -.015em; }
 .paper { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px; padding: 30px 0; border-top: 1px solid var(--rule); }
 .paper:last-child { border-bottom: 1px solid var(--rule); }
 .media { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: var(--surface); }
-.media img, .media video { width: 100%; height: 100%; object-fit: cover; }
+.media img, .media video { width: 100%; height: 100%; object-fit: contain; }   /* never crop figures */
 .media.none, .media.missing { background: repeating-conic-gradient(var(--surface) 0 25%, var(--paper) 0 50%) 0 0 / 18px 18px; }
 .paper h3 { margin: 0 0 6px; font-size: clamp(20px, 2.2vw, 25px); line-height: 1.2; }
 .paper .venue { margin: 0 0 8px; color: var(--link); font-weight: 700; }
@@ -215,7 +215,7 @@ details.bio p { margin: 12px 0 0; }
 .hero-video { position: absolute; inset: 0; overflow: hidden; opacity: .001; transition: opacity 1.2s ease; pointer-events: none; background: var(--deep); }
 .hero.video-on .hero-video { opacity: 1; }
 .hero-video iframe { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 0; pointer-events: none; }
-.hero-video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,40,28,.92) 0%, rgba(10,40,28,.55) 38%, rgba(10,40,28,.25) 100%); }
+.hero-video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,40,28,.85) 0%, rgba(10,40,28,.35) 30%, rgba(10,40,28,0) 55%); }
 .hero-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 32px; }
 .hero-now { margin: 0; max-width: 36ch; font-size: 15px; line-height: 1.45; text-align: right; }
 .hero-now[hidden] { display: none; }
@@ -230,3 +230,9 @@ details.bio p { margin: 12px 0 0; }
 .hero-inner { padding-bottom: max(48px, calc(env(safe-area-inset-bottom) + 28px)); }
 @media (max-height: 520px) and (orientation: landscape) { .hero { min-height: 480px; } .hero-tag { font-size: 20px; margin-bottom: 18px; } .hero-inner { padding-bottom: 28px; } }
 @media (max-width: 380px) { .btn { padding: 11px 16px; } .hero-actions { gap: 10px; } }
+
+/* Banner video: tagline fades out while a video plays; hero is tall enough on wide screens to show the full frame */
+.hero-tag { transition: opacity 1.2s ease; }
+.hero.video-on .hero-tag { opacity: 0; }
+.hero { min-height: max(clamp(560px, 86vh, 840px), min(56.25vw, 900px)); min-height: max(clamp(560px, 86svh, 840px), min(56.25vw, 900px)); }
+@media (max-height: 520px) and (orientation: landscape) { .hero { min-height: 480px; } }
