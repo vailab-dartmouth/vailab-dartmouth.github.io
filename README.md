@@ -36,6 +36,8 @@ Paper (top of `data/research.js`):
 ```
 If the paper has a YouTube link in `video`, it is automatically eligible for the home-page video banner (add `banner: false` to exclude it).
 
+Person with topics and bio (`data/people.js`): add `topics: ["3D vision", "Diffusion models"]` and/or `bio: "A few sentences."`. Each one gets its own expandable link; if a field is missing, no link is shown.
+
 Person graduating (`data/people.js`): add `alumni: true` and `now: "Where you are now"` to your block.
 
 ## Profile photos
@@ -50,6 +52,7 @@ cycles to another random one each time a video ends. The videos are the YouTube 
 reduced-motion or data-saver settings see only the still banner.
 **YouTube will not play embedded videos from a page opened by double-clicking `index.html` (a `file://` address).**
 To test the banner, run `python3 -m http.server` in this folder and open http://localhost:8000, or test on the published site.
+Videos start muted; visitors can click **Unmute** under the caption. The whole video frame is always shown (never cropped), and the tagline fades out while a video plays.
 If a browser blocks autoplay, the banner shows a **Play** button; open the browser console (F12) to see `[hero-video]` messages.
 
 ## Images and videos

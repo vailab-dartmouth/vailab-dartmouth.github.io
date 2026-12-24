@@ -139,18 +139,31 @@
   const thesisHTML = p => p.thesis ? `Thesis${p.thesis.honors ? ' (' + esc(p.thesis.honors) + ')' : ''}: ${p.thesis.url ? a(p.thesis.title, p.thesis.url) : esc(p.thesis.title)}` : '';
 
   const avatarHTML = p => `<img class="avatar" src="${esc(photoOf(p))}" alt="" loading="lazy" data-ini="${esc(initials(p.name))}" data-c="${hue(p.name)}">`;
+  // Optional per-person "Topics" and "Bio": hidden until clicked; a button is only drawn if the person provided that item.
+  let xid = 0;
+  function extrasHTML(p) {
+    const topics = (p.topics || []).filter(Boolean);
+    const bio = [].concat(p.bio || []).filter(Boolean);
+    if (!topics.length && !bio.length) return '';
+    const id = 'x' + (++xid);
+    const btn = (k, label) => `<button type="button" class="tog" aria-expanded="false" aria-controls="${id}-${k}">${label}</button>`;
+    return `<div class="extras">${topics.length ? btn('t', 'Research topics') : ''}${bio.length ? btn('b', 'Bio') : ''}</div>` +
+      (topics.length ? `<div class="panel" id="${id}-t" hidden><div class="topics"><ul>${topics.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></div>` : '') +
+      (bio.length ? `<div class="panel" id="${id}-b" hidden>${bio.map(t => `<p>${md(t)}</p>`).join('')}</div>` : '');
+  }
   function personHTML(p) {
     const av = avatarHTML(p);
     return `<div class="person">${av}<div>
       <div class="name">${nameHTML(p)}</div>
       ${p.years ? `<p class="sub">${esc(p.years)}</p>` : ''}
       ${p.note ? `<p class="sub">${md(p.note)}</p>` : ''}
-      ${p.thesis ? `<p class="thesis">${thesisHTML(p)}</p>` : ''}</div></div>`;
+      ${p.thesis ? `<p class="thesis">${thesisHTML(p)}</p>` : ''}
+      ${extrasHTML(p)}</div></div>`;
   }
   function alumniHTML(p) {
     const years = [p.role ? ROLE_LABEL[p.role] : '', p.years].filter(Boolean).join(', ');
     return `<li><div class="who">${avatarHTML(p)}<div class="name">${nameHTML(p)}${years ? `<span class="years">${esc(years)}</span>` : ''}</div></div>
-      <div><p class="now">${md(p.now || '')}</p>${p.thesis ? `<span class="thesis">${thesisHTML(p)}</span>` : ''}${p.note ? `<span class="thesis">${md(p.note)}</span>` : ''}</div></li>`;
+      <div><p class="now">${md(p.now || '')}</p>${p.thesis ? `<span class="thesis">${thesisHTML(p)}</span>` : ''}${p.note ? `<span class="thesis">${md(p.note)}</span>` : ''}${extrasHTML(p)}</div></li>`;
   }
   function renderPeople() {
     const root = $('#people'); if (!root) return;
@@ -171,6 +184,12 @@
     if (past.length) html += `<section class="group"><h3>Alumni</h3><ul class="alumni">${past.map(alumniHTML).join('')}</ul></section>`;
     root.innerHTML = html;
     wireMedia(root);
+    root.addEventListener('click', e => {
+      const b = e.target.closest('.tog'); if (!b) return;
+      const panel = document.getElementById(b.getAttribute('aria-controls'));
+      const open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', !open); panel.hidden = open;
+    });
   }
 
   /* ---------- teaching ---------- */

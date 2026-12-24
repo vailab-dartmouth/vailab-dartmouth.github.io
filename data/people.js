@@ -9,21 +9,25 @@
             If no photo is found, the person's initials are shown.
      note   one short line (optional)
      thesis { title, url, honors }  (optional)
+     topics ["Topic one", "Topic two"]   optional: shows a "Research topics" link that expands
+     bio    "A few sentences about you."  optional: shows a "Bio" link that expands
+            (use a list of strings for several paragraphs)
+            If you leave topics/bio out, no link is shown.
 
    When someone leaves, add   alumni: true   and   now: "Where they are now".
    They move to the Alumni list automatically.
    ============================================================ */
 window.PEOPLE = [
   // ---- Current ----
-  { name: "Junwei Zhou", role: "phd", years: "Fall 2025 to now", url: "https://colezwhy.github.io/" },
-  { name: "Ziyang Mai",  role: "phd", years: "Fall 2025 to now", url: "https://ziyang1106.github.io/" },
-  { name: "Yuyao Zhang", role: "phd", years: "Fall 2024 to now", url: "https://peteryyzhang.github.io/peterweb.github.io/" },
-
+  { name: "Yuyao Zhang", role: "phd", years: "Fall 2024 to now", url: "https://peteryyzhang.github.io/peterweb.github.io/", topics: ["Long Video & World Models", "Efficient Diffusion Models", "Representation Learning", "Multimodal Agentic Systems"], bio: "I'm currently a third-year PhD student at Dartmouth College, advised by Prof. Yu-Wing Tai. My current research interests lie in long video generation and world models, efficient diffusion models, representation learning, and multimodal agentic systems. I received my B.S. in Data Science and Technology from the Hong Kong University of Science and Technology. During my undergraduate studies, I was fortunate to work with Prof. Xiaomeng Li, Prof. Yu-Wing Tai, and Prof. Chi Keung Tang, and I also had the chance to be an exchange student at EPFL."},
+  { name: "Junwei Zhou", role: "phd", years: "Fall 2025 to now", url: "https://colezwhy.github.io/", topics: ["Interactive world models", "Agents", "Long Video Generation", "3D/4D Generation"], bio: "I'm a Ph.D. student at Dartmouth College, advised by Prof. Yu-Wing Tai. Previously, I have worked with Prof. Ming-Hsuan Yang, Prof. Lu Qi, Dr. Xueting Li at UC Merced, and Prof. Xinggang Wang at HUST. I received my B.E. from Huazhong University of Science and Technology in 2025."},
+  { name: "Ziyang Mai",  role: "phd", years: "Fall 2025 to now", url: "https://ziyang1106.github.io/", topics: ["Video Generation"], bio: "I am a second-year Ph.D. student at Dartmouth College under the supervision of Prof. Yu-Wing Tai. I had a wonderful time as a research intern with Dr. Yijun Li at Adobe Research in Seattle. I received my M.Phil. degree from HKUST(GZ) in 2025, advised by Prof. Ying-Cong Chen. Before that, I completed my Honors Bachelor's degree in Computer Science from SZU in 2023, where I worked with Prof. Hui Huang and Prof. Xu Wang."},
+  
+  { name: "Yu Shi",      role: "ms", years: "Winter 2026 to now" },
+  { name: "Wanning He",  role: "ms", years: "Winter 2026 to now" },
   { name: "Lihan Li",    role: "ms", years: "Fall 2026 to now" },
   { name: "Benson Wang", role: "ms", years: "Fall 2026 to now" },
-  { name: "Wanning He",  role: "ms", years: "Winter 2026 to now" },
-  { name: "Yu Shi",      role: "ms", years: "Winter 2026 to now" },
-
+  
   { name: "Dung D. Tran", role: "undergrad", years: "Spring 2026 to now" },
 
   // ---- Alumni: recent students ----

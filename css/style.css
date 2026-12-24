@@ -236,3 +236,15 @@ details.bio p { margin: 12px 0 0; }
 .hero.video-on .hero-tag { opacity: 0; }
 .hero { min-height: max(clamp(560px, 86vh, 840px), min(56.25vw, 900px)); min-height: max(clamp(560px, 86svh, 840px), min(56.25vw, 900px)); }
 @media (max-height: 520px) and (orientation: landscape) { .hero { min-height: 480px; } }
+
+/* ---------- Per-person Topics / Bio toggles ---------- */
+.extras { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; }
+.tog { padding: 0; background: none; border: 0; color: var(--link); font: 600 15px var(--f-body); cursor: pointer; }
+.tog::before { content: "\25B8"; display: inline-block; width: 1em; transition: transform .15s; }
+.tog[aria-expanded="true"]::before { transform: rotate(90deg); }
+.tog:hover { text-decoration: underline; text-underline-offset: .2em; }
+.panel { margin-top: 8px; font-size: 15px; max-width: 62ch; }
+.panel[hidden] { display: none; }
+.panel p { margin: 0 0 10px; }
+.panel .topics { margin: 4px 0 2px; }
+.panel .topics li { font-size: 14px; padding: 3px 10px; }
