@@ -39,7 +39,6 @@ window.LAB = {
     ],
     links: [
       { label: "Google Scholar", url: "https://scholar.google.com/citations?user=nFhLmFkAAAAJ&hl=en" },
-      { label: "CV (PDF)", url: "CV_YuWingTAI.pdf" }
     ]
   },
 
