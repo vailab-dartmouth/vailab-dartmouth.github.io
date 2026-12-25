@@ -104,7 +104,15 @@ h3 { font-family: var(--f-display); letter-spacing: -.015em; }
 .news { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
 .news > li { display: grid; grid-template-columns: 96px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
 .news .tag { color: var(--muted); font-size: 15px; padding-top: 2px; }
-.news .tag.is-paper { color: var(--link); font-weight: 600; }
+.news .tag { font-weight: 600; }
+.news .tag small { display: block; font-weight: 400; font-size: 13.5px; color: var(--muted); }
+.news .tag.is-paper { color: var(--link); }
+.news .tag.is-award { color: var(--violet); }
+.news .tag.is-internship { color: #0B6B73; }
+.news .tag.is-alumni, .news .tag.is-job { color: #8A5A00; }
+.news .tag.is-talk, .news .tag.is-event, .news .tag.is-news { color: var(--ink); }
+.news .tag.is-service { font-weight: 400; }
+@media (prefers-color-scheme: dark) { .news .tag.is-internship { color: #5CC8D2; } .news .tag.is-alumni, .news .tag.is-job { color: #E5B567; } }
 .news > li[hidden] { display: none; }
 .news p { margin: 0; }
 .news ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 16px; }

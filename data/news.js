@@ -1,8 +1,17 @@
 /* ============================================================
    NEWS: newest first. To add an item, copy one block to the TOP.
-     tag:   "Paper" or "Service" (or anything short, e.g. "Award")
+     tag:   Paper | Award | Internship | Alumni | Talk | Event | Service | News
+            (any other short word also works; it just gets the plain style)
      text:  one line (supports [links](url), **bold**, *italic*)
-     items: optional list underneath (e.g. paper titles)
+     items: optional list underneath (e.g. paper titles, names)
+     date:  optional, shown under the tag, e.g. "Dec 2026"
+
+   Copy-and-edit templates:
+     { tag: "Award", date: "Dec 2026", text: "**Name** received the *Award Name* for ..." },
+     { tag: "Internship", text: "**Name** will intern at *Company* this summer." },
+     { tag: "Alumni", text: "**Name** (M.S. 2026) joined *Company* as *Role*." },
+     { tag: "Talk", text: "Yu-Wing gave an invited talk at *Venue* on *topic*." },
+     { tag: "Event", text: "Lab dinner / workshop / visit: ..." },
    ============================================================ */
 window.NEWS = [
   { tag: "Paper", text: "2 papers accepted to ICLR 2027", items: [
@@ -17,6 +26,10 @@ window.NEWS = [
       "Perceive-then-Plan: Layout-as-Policy for Monocular 3D Scene Layout Estimation",
       "When Latents Forget Pixels: Restoring Fidelity in Diffusion Transformer Super-Resolution" ] },
   { tag: "Service", text: "Area Chair, CVPR 2027, ICLR 2027, and AAAI 2027" },
+  { tag: "Award", text: "Two senior theses with **High Honors**", items: [
+      "Jake Jump: [Reliability-Aware Mixture-of-Agents for Robust AI-Generated Image Detection](https://digitalcommons.dartmouth.edu/cs_senior_theses/67/)",
+      "Andy Xu: [Meta-Agent: From Task Descriptions to Verified Multi-Agent Systems](https://arxiv.org/abs/2605.25233)" ] },
+  { tag: "Alumni", text: "Alexandar Huang-Menders, who worked with us as an undergraduate and M.S. student, is now an engineer at Palantir in New York City." },
   { tag: "Paper", text: "2 papers accepted to ECCV 2026", items: [
       "GENA3D: Generative Amodal 3D Modeling by Bridging 2D Priors and 3D Coherence",
       "UltraImageGen: Efficient Ultra-High-Resolution Image Generation with Hierarchical Local Attention" ] },
@@ -33,6 +46,10 @@ window.NEWS = [
   { tag: "Paper", text: "1 paper accepted to NeurIPS 2025", items: [
       "LayerCraft: Enhancing Text-to-Image Generation with CoT Reasoning and Layered Object Integration" ] },
   { tag: "Service", text: "Area Chair, NeurIPS 2025, WACV 2026, and AAAI 2026. Associate Editor, IJCV." },
+  { tag: "Award", text: "Senior theses with honors", items: [
+      "Alexandar Huang-Menders (**High Honors**): [SmartAvatar: Text- and Image-Guided Human Avatar Generation with VLM AI Agents](https://www.arxiv.org/abs/2506.04606)",
+      "Sonia Bendre (**Honors**): [Scalable Linear Attention for Video Diffusion with Positional Encoding Interpolation](https://digitalcommons.dartmouth.edu/cs_senior_theses/78/)" ] },
+  { tag: "Alumni", text: "Sonia Bendre is now an Associate Product Manager at Databricks in San Francisco." },
   { tag: "Paper", text: "2 papers accepted to ICLR 2025", items: [
       "Motion-Agent: A Conversational Framework for Human Motion Generation with LLMs",
       "Stable Segment Anything Model" ] },

@@ -21,9 +21,11 @@ Text fields accept `[link text](https://url)`, `**bold**`, and `*italic*`.
 
 ### Examples
 
-News (top of `data/news.js`):
+News (top of `data/news.js`). Tags with their own color: Paper, Award, Internship, Alumni, Talk, Event, Service; any other word also works:
 ```js
 { tag: "Paper", text: "1 paper accepted to CVPR 2027", items: ["Your Paper Title"] },
+{ tag: "Award", date: "Dec 2026", text: "**Name** received the *Award Name*." },
+{ tag: "Internship", text: "**Name** will intern at *Company* this summer." },
 ```
 
 Paper (top of `data/research.js`):

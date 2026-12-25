@@ -98,7 +98,7 @@
   function renderNews(root, limit) {
     const items = window.NEWS || [];
     const li = (n, i) => `<li${i >= limit ? ' class="extra" hidden' : ''}>
-      <span class="tag${/^paper/i.test(n.tag || '') ? ' is-paper' : ''}">${esc(n.tag || '')}</span>
+      <span class="tag is-${esc(slug(n.tag || 'news'))}">${esc(n.tag || '')}${n.date ? `<small>${esc(n.date)}</small>` : ''}</span>
       <div><p>${md(n.text)}</p>${n.items && n.items.length ? `<ul>${n.items.map(x => `<li>${md(x)}</li>`).join('')}</ul>` : ''}</div></li>`;
     root.innerHTML = `<ul class="news">${items.map(li).join('')}</ul>` +
       (items.length > limit ? '<button class="more" aria-expanded="false">Show older news</button>' : '');
