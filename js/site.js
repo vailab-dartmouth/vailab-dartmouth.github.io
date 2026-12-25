@@ -172,7 +172,7 @@
     const pi = L.pi || {};
     let html = showPI === false ? '' : `<div class="pi">
       ${pi.photo ? `<img class="avatar" src="${esc(pi.photo)}" alt="${esc(pi.name)}" data-ini="${esc(initials(pi.name || ''))}" data-c="0">` : `<span class="avatar" data-c="0">${esc(initials(pi.name || ''))}</span>`}
-      <div><h2>${esc(pi.name)}</h2><p class="title">${esc(pi.title)}</p>
+      <div><h2>${pi.url ? a(pi.name, pi.url) : esc(pi.name)}</h2><p class="title">${esc(pi.title)}</p>
         ${pi.summary ? `<p class="summary">${md(pi.summary)}</p>` : ''}
         ${(pi.topics || []).length ? `<div class="topics"><span class="topics-h">Research interests</span><ul>${pi.topics.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
         ${(pi.bio || []).length ? `<details class="bio"><summary>Bio</summary>${pi.bio.map(t => `<p>${md(t)}</p>`).join('')}</details>` : ''}

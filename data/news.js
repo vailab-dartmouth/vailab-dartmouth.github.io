@@ -26,7 +26,7 @@ window.NEWS = [
       "Perceive-then-Plan: Layout-as-Policy for Monocular 3D Scene Layout Estimation",
       "When Latents Forget Pixels: Restoring Fidelity in Diffusion Transformer Super-Resolution" ] },
   { tag: "Service", text: "Area Chair, CVPR 2027, ICLR 2027, and AAAI 2027" },
-  { tag: "Award", text: "Two senior theses with **High Honors**", items: [
+  { tag: "Award", text: "Two senior theses with **High Honors** Class 2026", items: [
       "Jake Jump: [Reliability-Aware Mixture-of-Agents for Robust AI-Generated Image Detection](https://digitalcommons.dartmouth.edu/cs_senior_theses/67/)",
       "Andy Xu: [Meta-Agent: From Task Descriptions to Verified Multi-Agent Systems](https://arxiv.org/abs/2605.25233)" ] },
   { tag: "Internship", text: "Ziyang Mai will intern at Adobe this summer 2026." },
@@ -48,7 +48,7 @@ window.NEWS = [
   { tag: "Paper", text: "1 paper accepted to NeurIPS 2025", items: [
       "LayerCraft: Enhancing Text-to-Image Generation with CoT Reasoning and Layered Object Integration" ] },
   { tag: "Service", text: "Area Chair, NeurIPS 2025, WACV 2026, and AAAI 2026. Associate Editor, IJCV." },
-  { tag: "Award", text: "Senior theses with honors", items: [
+  { tag: "Award", text: "Senior theses with honors Class 2025", items: [
       "Alexandar Huang-Menders (**High Honors**): [SmartAvatar: Text- and Image-Guided Human Avatar Generation with VLM AI Agents](https://www.arxiv.org/abs/2506.04606)",
       "Sonia Bendre (**Honors**): [Scalable Linear Attention for Video Diffusion with Positional Encoding Interpolation](https://digitalcommons.dartmouth.edu/cs_senior_theses/78/)" ] },
   { tag: "Alumni", text: "Sonia Bendre is now an Associate Product Manager at Databricks in San Francisco." },

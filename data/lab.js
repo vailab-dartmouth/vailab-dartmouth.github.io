@@ -29,6 +29,8 @@ window.LAB = {
     name: "Yu-Wing Tai",
     title: "Associate Professor, Department of Computer Science, Dartmouth College",
     photo: "images/people/yuwingtai.jpg",
+    url: "https://yuwingtai.github.io/",   // makes the name a link, like the students
+
     topics: ["Computer vision", "Image and video generation and editing", "Multimodal generative AI", "Segmentation and matting",
              "3D reconstruction", "Human pose estimation", "Object detection and recognition", "Deep learning"],
     // Shown only when the visitor clicks "Bio":
