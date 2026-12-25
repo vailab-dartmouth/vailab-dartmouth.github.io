@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Research | Visual AI Lab</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<!-- Research only: no site header or footer. Options: research-only.html?limit=10 (newest 10), ?filter=0 (hide the year buttons). Safe to embed with an <iframe>. -->
+<body data-page="research-only">
+<main id="main" class="embed">
+  <h1 class="sr-only">Research</h1>
+  <p>Selected papers from the lab. For the complete and current list, see <a href="https://scholar.google.com/citations?user=nFhLmFkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
+  <div class="chips" id="years" role="group" aria-label="Filter by year"></div>
+  <div id="papers"></div>
+</main>
+<noscript><p style="padding:20px">This page needs JavaScript to show its content.</p></noscript>
+<script src="data/lab.js"></script>
+<script src="data/research.js"></script>
+<script src="data/people.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

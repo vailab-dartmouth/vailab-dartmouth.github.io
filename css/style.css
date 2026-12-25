@@ -256,3 +256,7 @@ details.bio p { margin: 12px 0 0; }
 .panel p { margin: 0 0 10px; }
 .panel .topics { margin: 4px 0 2px; }
 .panel .topics li { font-size: 14px; padding: 3px 10px; }
+
+/* ---------- news.html (news only, embeddable) ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.news-only, .embed { max-width: 1000px; margin: 0 auto; padding: 8px max(var(--pad), env(safe-area-inset-left)) 24px; }

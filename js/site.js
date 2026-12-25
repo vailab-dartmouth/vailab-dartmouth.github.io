@@ -165,12 +165,12 @@
     return `<li><div class="who">${avatarHTML(p)}<div class="name">${nameHTML(p)}${years ? `<span class="years">${esc(years)}</span>` : ''}</div></div>
       <div><p class="now">${md(p.now || '')}</p>${p.thesis ? `<span class="thesis">${thesisHTML(p)}</span>` : ''}${p.note ? `<span class="thesis">${md(p.note)}</span>` : ''}${extrasHTML(p)}</div></li>`;
   }
-  function renderPeople() {
+  function renderPeople(showPI) {
     const root = $('#people'); if (!root) return;
     const all = window.PEOPLE || [];
     const cur = all.filter(p => !p.alumni), past = all.filter(p => p.alumni);
     const pi = L.pi || {};
-    let html = `<div class="pi">
+    let html = showPI === false ? '' : `<div class="pi">
       ${pi.photo ? `<img class="avatar" src="${esc(pi.photo)}" alt="${esc(pi.name)}" data-ini="${esc(initials(pi.name || ''))}" data-c="0">` : `<span class="avatar" data-c="0">${esc(initials(pi.name || ''))}</span>`}
       <div><h2>${esc(pi.name)}</h2><p class="title">${esc(pi.title)}</p>
         ${pi.summary ? `<p class="summary">${md(pi.summary)}</p>` : ''}
@@ -231,12 +231,22 @@
     const news = $('#news'); if (news) renderNews(news, 6);
   }
 
-  if (page === 'research') {
+  if (page === 'news') {
+    const q = parseInt(new URLSearchParams(location.search).get('limit'), 10);
+    const root = $('#news');
+    if (root) { const all = (window.NEWS || []); renderNews(root, q > 0 ? q : all.length); if (q > 0) $('.more', root)?.remove(); }
+  }
+
+  if (page === 'research' || page === 'research-only') {
+    const qs = new URLSearchParams(location.search);
+    const lim = parseInt(qs.get('limit'), 10);
+    const list = lim > 0 ? research.slice(0, lim) : research;
     const root = $('#papers'), bar = $('#years');
-    const years = [...new Set(research.map(p => p.year))].sort((x, y) => y - x);
+    const years = [...new Set(list.map(p => p.year))].sort((x, y) => y - x);
     bar.innerHTML = ['All', ...years].map((y, i) => `<button class="chip" aria-pressed="${i === 0}" data-y="${y}">${y}</button>`).join('');
-    const draw = y => renderPapers(root, y === 'All' ? research : research.filter(p => String(p.year) === String(y)));
+    const draw = y => renderPapers(root, y === 'All' ? list : list.filter(p => String(p.year) === String(y)));
     draw('All');
+    if (qs.get('filter') === '0') bar.remove();
     bar.addEventListener('click', e => {
       const b = e.target.closest('.chip'); if (!b) return;
       bar.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
@@ -244,7 +254,8 @@
     });
   }
 
-  if (page === 'people') renderPeople();
+  if (page === 'people') renderPeople(true);
+  if (page === 'team-only') renderPeople(false);
   if (page === 'teaching') renderTeaching();
   if (page === 'join') renderJoin();
 })();

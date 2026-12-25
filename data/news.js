@@ -29,8 +29,8 @@ window.NEWS = [
   { tag: "Award", text: "Two senior theses with **High Honors**", items: [
       "Jake Jump: [Reliability-Aware Mixture-of-Agents for Robust AI-Generated Image Detection](https://digitalcommons.dartmouth.edu/cs_senior_theses/67/)",
       "Andy Xu: [Meta-Agent: From Task Descriptions to Verified Multi-Agent Systems](https://arxiv.org/abs/2605.25233)" ] },
-  { tag: "Internship", text: "Ziyang Mai will intern at Adobe this summer." },
-  { tag: "Internship", text: "Junwei Zhou will intern at MERL this summer." },
+  { tag: "Internship", text: "Ziyang Mai will intern at Adobe this summer 2026." },
+  { tag: "Internship", text: "Junwei Zhou will intern at MERL this summer 2026." },
   { tag: "Paper", text: "2 papers accepted to ECCV 2026", items: [
       "GENA3D: Generative Amodal 3D Modeling by Bridging 2D Priors and 3D Coherence",
       "UltraImageGen: Efficient Ultra-High-Resolution Image Generation with Hierarchical Local Attention" ] },
