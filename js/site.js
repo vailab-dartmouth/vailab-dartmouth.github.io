@@ -256,6 +256,6 @@
 
   if (page === 'people') renderPeople(true);
   if (page === 'team-only') renderPeople(false);
-  if (page === 'teaching') renderTeaching();
+  if (page === 'teaching' || page === 'teaching-only') renderTeaching();
   if (page === 'join') renderJoin();
 })();
