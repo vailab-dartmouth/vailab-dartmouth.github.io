@@ -29,7 +29,8 @@ window.NEWS = [
   { tag: "Award", text: "Two senior theses with **High Honors**", items: [
       "Jake Jump: [Reliability-Aware Mixture-of-Agents for Robust AI-Generated Image Detection](https://digitalcommons.dartmouth.edu/cs_senior_theses/67/)",
       "Andy Xu: [Meta-Agent: From Task Descriptions to Verified Multi-Agent Systems](https://arxiv.org/abs/2605.25233)" ] },
-  { tag: "Alumni", text: "Alexandar Huang-Menders, who worked with us as an undergraduate and M.S. student, is now an engineer at Palantir in New York City." },
+  { tag: "Internship", text: "Ziyang Mai will intern at Adobe this summer." },
+  { tag: "Internship", text: "Junwei Zhou will intern at MERL this summer." },
   { tag: "Paper", text: "2 papers accepted to ECCV 2026", items: [
       "GENA3D: Generative Amodal 3D Modeling by Bridging 2D Priors and 3D Coherence",
       "UltraImageGen: Efficient Ultra-High-Resolution Image Generation with Hierarchical Local Attention" ] },
@@ -40,6 +41,7 @@ window.NEWS = [
   { tag: "Paper", text: "2 papers accepted to ICLR 2026", items: [
       "Trace Anything: Representing Any Video in 4D via Trajectory Fields",
       "CoT-RVS: Zero-Shot Chain-of-Thought Reasoning Segmentation for Videos" ] },
+  { tag: "Alumni", text: "Alexandar Huang-Menders, who worked with us as an undergraduate and M.S. student, is now an engineer at Palantir in New York City." },
   { tag: "Service", text: "Lead Area Chair, ECCV 2026. Area Chair, ICML 2026. Senior Program Committee, IJCAI 2026." },
   { tag: "Paper", text: "1 paper (**oral**) accepted to AAAI 2026", items: [
       "RealRep: Generalized SDR-to-HDR Conversion via Attribute-Disentangled Representation Learning" ] },
