@@ -38,7 +38,7 @@ Paper (top of `data/research.js`):
 ```
 If the paper has a YouTube link in `video`, it is automatically eligible for the home-page video banner (add `banner: false` to exclude it).
 
-Person with topics and bio (`data/people.js`): add `topics: ["3D vision", "Diffusion models"]` and/or `bio: "A few sentences."`. Each one gets its own expandable link; if a field is missing, no link is shown.
+Person with topics and bio (`data/people.js`): add `topics: ["3D vision", "Diffusion models"]` and/or `bio: "A few sentences."`. Students can also add `services`, `awards` and `news`. Each one gets its own expandable link under the name; if a field is missing, no link is shown. See the comment at the top of `data/people.js` for the formats.
 
 Person graduating (`data/people.js`): add `alumni: true` and `now: "Where you are now"` to your block.
 

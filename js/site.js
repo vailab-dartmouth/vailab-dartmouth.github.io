@@ -139,17 +139,31 @@
   const thesisHTML = p => p.thesis ? `Thesis${p.thesis.honors ? ' (' + esc(p.thesis.honors) + ')' : ''}: ${p.thesis.url ? a(p.thesis.title, p.thesis.url) : esc(p.thesis.title)}` : '';
 
   const avatarHTML = p => `<img class="avatar" src="${esc(photoOf(p))}" alt="" loading="lazy" data-ini="${esc(initials(p.name))}" data-c="${hue(p.name)}">`;
-  // Optional per-person "Topics" and "Bio": hidden until clicked; a button is only drawn if the person provided that item.
+  // Optional per-person sections, each hidden until clicked. A button is only drawn for sections the person filled in:
+  // topics, bio, services, awards, news.
   let xid = 0;
+  const ul = lines => `<ul class="list">${lines.map(l => `<li>${l}</li>`).join('')}</ul>`;
   function extrasHTML(p) {
-    const topics = (p.topics || []).filter(Boolean);
-    const bio = [].concat(p.bio || []).filter(Boolean);
-    if (!topics.length && !bio.length) return '';
+    const arr = v => [].concat(v || []).filter(Boolean);
+    const sections = [];   // [label, html]
+    const topics = arr(p.topics);
+    if (topics.length) sections.push(['Research topics', `<div class="topics"><ul>${topics.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`]);
+    const bio = arr(p.bio);
+    if (bio.length) sections.push(['Bio', bio.map(t => `<p>${md(t)}</p>`).join('')]);
+    const svc = arr(p.services);   // strings, or groups { title, items }
+    if (svc.length) {
+      const plain = svc.filter(g => typeof g === 'string').map(md);
+      sections.push(['Academic services', (plain.length ? ul(plain) : '') +
+        svc.filter(g => typeof g !== 'string' && g.items).map(g => `<h4>${esc(g.title || '')}</h4>${ul(arr(g.items).map(md))}`).join('')]);
+    }
+    const awards = arr(p.awards);
+    if (awards.length) sections.push(['Awards', ul(awards.map(a => typeof a === 'string' ? md(a) : `${a.date ? `<strong>${esc(a.date)}</strong> ` : ''}${md(a.text)}`))]);
+    const news = arr(p.news);      // strings, or { date, text }
+    if (news.length) sections.push(['News', ul(news.map(n => typeof n === 'string' ? md(n) : `${n.date ? `<strong>${esc(n.date)}</strong> ` : ''}${md(n.text)}`))]);
+    if (!sections.length) return '';
     const id = 'x' + (++xid);
-    const btn = (k, label) => `<button type="button" class="tog" aria-expanded="false" aria-controls="${id}-${k}">${label}</button>`;
-    return `<div class="extras">${topics.length ? btn('t', 'Research topics') : ''}${bio.length ? btn('b', 'Bio') : ''}</div>` +
-      (topics.length ? `<div class="panel" id="${id}-t" hidden><div class="topics"><ul>${topics.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></div>` : '') +
-      (bio.length ? `<div class="panel" id="${id}-b" hidden>${bio.map(t => `<p>${md(t)}</p>`).join('')}</div>` : '');
+    return `<div class="extras">${sections.map(([label], k) => `<button type="button" class="tog" aria-expanded="false" aria-controls="${id}-${k}">${label}</button>`).join('')}</div>` +
+      sections.map(([label, html], k) => `<div class="panel" id="${id}-${k}" hidden><p class="ph">${label}</p>${html}</div>`).join('');
   }
   function personHTML(p) {
     const av = avatarHTML(p);
