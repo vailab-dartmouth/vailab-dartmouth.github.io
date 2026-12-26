@@ -32,7 +32,7 @@ window.LAB = {
     url: "https://yuwingtai.github.io/",   // makes the name a link, like the students
 
     topics: ["Computer vision", "Image and video generation and editing", "Multimodal generative AI", "Segmentation and matting",
-             "3D reconstruction", "Human pose estimation", "Object detection and recognition", "Deep learning"],
+             "3D/4D reconstruction", "Image and video restoration and enhancements", "Human pose estimation", "Object detection and recognition", "Deep learning"],
     // Shown only when the visitor clicks "Bio":
     bio: [
       "Yu-Wing Tai is an Associate Professor of Computer Science at Dartmouth College, where he joined in 2023. His research interests include computer vision, visual intelligence, and multimodal generative AI, with an emphasis on efficient image and video generation and editing.",
