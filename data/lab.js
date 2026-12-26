@@ -39,6 +39,29 @@ window.LAB = {
       "He received his Ph.D. from the National University of Singapore (2009), and his M.Phil. and B.Eng. (First Class Honors) from HKUST.",
       "He is an Associate Editor of IEEE TPAMI and IJCV, regularly serves as an Area Chair for CVPR, ICCV, ECCV, NeurIPS, ICML, ICLR, AAAI, and IJCAI, and is an IEEE Senior Member."
     ],
+    // Shown only when the visitor clicks "Academic services". Each group has a title and a list of lines.
+    services: [
+      { title: "Associate Editor", items: [
+          "IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), Dec 2021 to now",
+          "International Journal of Computer Vision (IJCV), May 2025 to now" ] },
+      { title: "Area Chair / Senior Program Committee", items: [
+          "CVPR: 2021, 2023, 2027",
+          "ICCV: 2011, 2015, 2017, 2019, 2025, 2027 (Senior Area Chair)",
+          "ECCV: 2020, 2024, 2026 (Lead Area Chair)",
+          "NeurIPS: 2023, 2024, 2025, 2026",
+          "ICML: 2020, 2025, 2026, 2027",
+          "ICLR: 2027",
+          "AAAI: 2021, 2022, 2024, 2025, 2026, 2027",
+          "IJCAI: 2019, 2020, 2021, 2022, 2024, 2025, 2026, 2027",
+          "WACV: 2016, 2025, 2026, 2027",
+          "3DV: 2015, 2016, 2017, 2020" ] },
+      { title: "Conference organization", items: [
+          "Corporate Relationship Chair, CVPR 2018" ] },
+      { title: "Reviewer", items: [
+          "Conferences: CVPR, ICCV, ECCV, ICML, NeurIPS, BMVC, ACCV, WACV, SIGGRAPH, SIGGRAPH Asia, Eurographics",
+          "Journals: TPAMI, IJCV, TIP, TOG, TVCG" ] },
+      { title: "Memberships", items: [ "IEEE Senior Member", "ACM Member" ] }
+    ],
     links: [
       { label: "Google Scholar", url: "https://scholar.google.com/citations?user=nFhLmFkAAAAJ&hl=en" },
     ]

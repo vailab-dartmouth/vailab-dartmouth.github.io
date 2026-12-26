@@ -176,6 +176,7 @@
         ${pi.summary ? `<p class="summary">${md(pi.summary)}</p>` : ''}
         ${(pi.topics || []).length ? `<div class="topics"><span class="topics-h">Research interests</span><ul>${pi.topics.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
         ${(pi.bio || []).length ? `<details class="bio"><summary>Bio</summary>${pi.bio.map(t => `<p>${md(t)}</p>`).join('')}</details>` : ''}
+        ${(pi.services || []).length ? `<details class="bio svc"><summary>Academic services</summary>${pi.services.map(g => `<h4>${esc(g.title)}</h4><ul>${g.items.map(i => `<li>${md(i)}</li>`).join('')}</ul>`).join('')}</details>` : ''}
         <p class="links">${(pi.links || []).map(l => a(l.label, l.url)).join('')}</p></div></div>`;
     ROLES.forEach(([k, label]) => {
       const g = cur.filter(p => p.role === k);
@@ -252,6 +253,14 @@
       bar.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
       draw(b.dataset.y);
     });
+  }
+
+  if (page === 'bio-only') {
+    const root = $('#bio'), pi = L.pi || {};
+    const bio = (pi.bio || []).map(t => `<p>${md(t)}</p>`).join('');
+    const svc = (pi.services || []).map(g => `<h3>${esc(g.title)}</h3><ul>${g.items.map(i => `<li>${md(i)}</li>`).join('')}</ul>`).join('');
+    if (root) root.innerHTML = (bio ? `<section class="bio-sec"><h2>Bio</h2>${bio}</section>` : '') +
+      (svc ? `<section class="bio-sec svc"><h2>Academic services</h2>${svc}</section>` : '');
   }
 
   if (page === 'people') renderPeople(true);

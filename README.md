@@ -82,7 +82,7 @@ the files to any static host. Keep the folder layout: `index.html` at the top, n
 ## File map
 ```
 index.html research.html people.html teaching.html join.html   page shells (no content)
-news.html  research-only.html  team-only.html  teaching-only.html                   embeddable single-topic pages (no header/footer)
+news.html  research-only.html  team-only.html  teaching-only.html  bio-only.html                   embeddable single-topic pages (no header/footer)
                                                                  ?limit=10 shows the newest 10; research-only also takes ?filter=0
 data/       lab.js news.js research.js people.js teaching.js    ALL the content
 css/style.css                                                   look and feel

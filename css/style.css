@@ -211,7 +211,7 @@ h3 { font-family: var(--f-display); letter-spacing: -.015em; }
 .topics-h { display: block; margin-bottom: 8px; font-weight: 600; }
 .topics ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .topics li { padding: 4px 12px; border: 1.5px solid var(--rule); border-radius: 3px; font-size: 15px; }
-details.bio { margin: 14px 0; max-width: 62ch; }
+details.bio { margin: 10px 0; max-width: 62ch; }
 details.bio summary { cursor: pointer; font-weight: 600; color: var(--link); }
 details.bio p { margin: 12px 0 0; }
 .alumni .who { display: flex; align-items: center; gap: 14px; }
@@ -262,3 +262,16 @@ details.bio p { margin: 12px 0 0; }
 .news-only, .embed { max-width: 1000px; margin: 0 auto; padding: 8px max(var(--pad), env(safe-area-inset-left)) 24px; }
 
 .pi h2 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+
+.svc h4 { margin: 16px 0 4px; font: 600 15.5px var(--f-body); }
+.svc ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15.5px; }
+.svc li { padding: 1px 0; }
+
+/* ---------- bio-only.html ---------- */
+.bio-sec { max-width: 64ch; }
+.bio-sec + .bio-sec { margin-top: 44px; }
+.bio-sec h2 { margin-bottom: 14px; font-size: clamp(24px, 2.6vw, 30px); }
+.bio-sec p { margin: 0 0 14px; }
+.bio-sec.svc h3 { margin: 22px 0 4px; font: 600 16.5px var(--f-body); letter-spacing: 0; }
+.bio-sec.svc ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 16px; }
+.bio-sec.svc li { padding: 1px 0; }
