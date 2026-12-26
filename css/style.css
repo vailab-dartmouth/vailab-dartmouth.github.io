@@ -259,7 +259,7 @@ details.bio p { margin: 12px 0 0; }
 
 /* ---------- news.html (news only, embeddable) ---------- */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.news-only, .embed { max-width: 1000px; margin: 0 auto; padding: 8px max(var(--pad), env(safe-area-inset-left)) 24px; }
+.news-only, .embed { max-width: 1000px; margin: 0; padding: 8px 16px 24px max(8px, env(safe-area-inset-left)); }   /* left-aligned (not centered); change the 8px to 0px to sit flush with an embedding page */
 
 .pi h2 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .15em; }
 
