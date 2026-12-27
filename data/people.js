@@ -54,7 +54,7 @@ window.PEOPLE = [
 
   // ---- Alumni: former advisees ----
   { name: "Xinhang Liu", url: "https://xinhangliu.com/", alumni: true, now: "Research Engineer at Light Robotics, Shenzhen" },
-  { name: "Lei Ke", url: "https://www.kelei.site/", alumni: true, now: "Senior Research Scientist at Tencent AI, Seattle Lab" },
+  { name: "Lei Ke", url: "https://www.kelei.site/", alumni: true, now: "Senior Research Scientist at NVIDIA, USA" },
   { name: "Qi Fan", url: "https://fanq15.github.io/", alumni: true, now: "Assistant Professor at Nanjing University, China" },
   { name: "Yanan Sun", url: "https://scholar.google.com/citations?user=6TA1oPkAAAAJ&hl=zh-CN", alumni: true, now: "Researcher at Shanghai AI Lab, China" },
   { name: "Ho Kei (Rex) Cheng", url: "https://hkchengrex.com/", alumni: true, now: "Research Scientist at Luma AI" },
