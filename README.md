@@ -9,6 +9,7 @@ file inside `data/`. You almost never need to touch HTML, CSS, or JavaScript.
 |------------------------------------|----------------------|
 | Add a news item                    | `data/news.js`       |
 | Add a paper                        | `data/research.js`   |
+| Add a dataset or benchmark         | `data/datasets.js`   |
 | Add / update a student or alumnus  | `data/people.js`     |
 | Add a course                       | `data/teaching.js`   |
 | Change tagline, bio, emails, Join text | `data/lab.js`    |
@@ -41,6 +42,12 @@ If the paper has a YouTube link in `video`, it is automatically eligible for the
 Person with topics and bio (`data/people.js`): add `topics: ["3D vision", "Diffusion models"]` and/or `bio: "A few sentences."`. Students can also add `services`, `awards` and `news`. Each one gets its own expandable link under the name; if a field is missing, no link is shown. See the comment at the top of `data/people.js` for the formats.
 
 Person graduating (`data/people.js`): add `alumni: true` and `now: "Where you are now"` to your block.
+
+## Dataset & Benchmark page
+Each entry in `data/datasets.js` becomes a card like a paper, with a thumbnail, key numbers, links (paper, project,
+code, dataset) and expandable sections (What is inside, Key findings, Leaderboard, BibTeX; a Figures section is also available). Copy the
+IDEAL-Bench block to start a new one; the comment at the top of the file lists the section types. Put images in
+`datasets/<name>/` (for example `datasets/ideal-bench/thumb.jpg`). A section you leave out is simply not shown.
 
 ## Profile photos
 Save a photo as `images/people/firstname-lastname.jpg` (lowercase, e.g. `junwei-zhou.jpg`) and it appears
@@ -81,10 +88,10 @@ the files to any static host. Keep the folder layout: `index.html` at the top, n
 
 ## File map
 ```
-index.html research.html people.html teaching.html join.html   page shells (no content)
+index.html research.html datasets.html people.html teaching.html join.html   page shells (no content)
 news.html  research-only.html  team-only.html  teaching-only.html  bio-only.html                   embeddable single-topic pages (no header/footer)
                                                                  ?limit=10 shows the newest 10; research-only also takes ?filter=0
-data/       lab.js news.js research.js people.js teaching.js    ALL the content
+data/       lab.js news.js research.js datasets.js people.js teaching.js    ALL the content
 css/style.css                                                   look and feel
 js/site.js                                                      header, footer, page rendering
 js/hero.js                                                      the home-page hero animation

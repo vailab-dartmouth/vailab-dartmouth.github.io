@@ -281,3 +281,25 @@ details.bio p { margin: 12px 0 0; }
 .panel h4 { margin: 12px 0 2px; font: 600 15px var(--f-body); }
 .panel { padding-left: 10px; border-left: 2px solid var(--rule); margin-left: 2px; }
 .panel .ph { margin: 0 0 4px; font: 600 13px var(--f-body); color: var(--muted); }
+
+/* ---------- Dataset & Benchmark ---------- */
+@media (max-width: 900px) { .nav { gap: 18px; } }
+.stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0 0 14px; padding: 0; list-style: none; }
+.stats li { display: flex; flex-direction: column; }
+.stats strong { font: 700 24px/1.1 var(--f-display); letter-spacing: -.02em; }
+.stats span { font-size: 13.5px; color: var(--muted); }
+.dataset .panel { max-width: none; }
+.panel figure { margin: 0 0 16px; }
+.panel figure img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; background: #fff; }
+.panel figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.tbl-wrap { overflow-x: auto; margin: 0 0 18px; }
+.tbl-wrap .cap { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+.tbl-wrap table { border-collapse: collapse; font-size: 14.5px; }
+.tbl-wrap th, .tbl-wrap td { padding: 6px 12px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+.tbl-wrap th { font-weight: 600; border-bottom-color: var(--muted); }
+.tbl-wrap th.l, .tbl-wrap td.l { text-align: left; }
+.tbl-wrap th, .tbl-wrap td { padding-right: 20px; }
+.bib { position: relative; }
+.bib pre { margin: 0; padding: 12px 14px; overflow-x: auto; background: var(--surface); border-radius: 4px; font: 13px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.bib .copy { position: absolute; top: 8px; right: 8px; padding: 3px 10px; background: var(--paper); border: 1.5px solid var(--rule); border-radius: 3px; color: var(--ink); font: 600 13px var(--f-body); cursor: pointer; }
+.bib .copy:hover { border-color: var(--ink); }

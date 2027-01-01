@@ -30,7 +30,7 @@
   const hue = n => [...n].reduce((h, c) => h + c.charCodeAt(0), 0) % 4;
 
   /* ---------- header / footer ---------- */
-  const NAV = [['Research', 'research.html'], ['People', 'people.html'], ['Teaching', 'teaching.html'], ['Join', 'join.html']];
+  const NAV = [['Research', 'research.html'], ['Dataset & Benchmark', 'datasets.html'], ['People', 'people.html'], ['Teaching', 'teaching.html'], ['Join', 'join.html']];
 
   function mark() {
     const ops = [.18, .32, .5, .32, .55, .8, .5, .8, 1];
@@ -160,10 +160,24 @@
     if (awards.length) sections.push(['Awards', ul(awards.map(a => typeof a === 'string' ? md(a) : `${a.date ? `<strong>${esc(a.date)}</strong> ` : ''}${md(a.text)}`))]);
     const news = arr(p.news);      // strings, or { date, text }
     if (news.length) sections.push(['News', ul(news.map(n => typeof n === 'string' ? md(n) : `${n.date ? `<strong>${esc(n.date)}</strong> ` : ''}${md(n.text)}`))]);
+    return togglesHTML(sections);
+  }
+  // Buttons + hidden panels for a list of [label, html] sections (nothing is drawn for an empty list).
+  function togglesHTML(sections) {
     if (!sections.length) return '';
     const id = 'x' + (++xid);
-    return `<div class="extras">${sections.map(([label], k) => `<button type="button" class="tog" aria-expanded="false" aria-controls="${id}-${k}">${label}</button>`).join('')}</div>` +
-      sections.map(([label, html], k) => `<div class="panel" id="${id}-${k}" hidden><p class="ph">${label}</p>${html}</div>`).join('');
+    return `<div class="extras">${sections.map(([label], k) => `<button type="button" class="tog" aria-expanded="false" aria-controls="${id}-${k}">${esc(label)}</button>`).join('')}</div>` +
+      sections.map(([label, html], k) => `<div class="panel" id="${id}-${k}" hidden><p class="ph">${esc(label)}</p>${html}</div>`).join('');
+  }
+  function wireToggles(root) {
+    root.addEventListener('click', e => {
+      const c = e.target.closest('.copy');
+      if (c) { const pre = c.parentElement.querySelector('pre'); navigator.clipboard && navigator.clipboard.writeText(pre.textContent).then(() => { c.textContent = 'Copied'; setTimeout(() => { c.textContent = 'Copy'; }, 1500); }); return; }
+      const b = e.target.closest('.tog'); if (!b) return;
+      const panel = document.getElementById(b.getAttribute('aria-controls'));
+      const open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', !open); panel.hidden = open;
+    });
   }
   function personHTML(p) {
     const av = avatarHTML(p);
@@ -199,12 +213,42 @@
     if (past.length) html += `<section class="group"><h3>Alumni</h3><ul class="alumni">${past.map(alumniHTML).join('')}</ul></section>`;
     root.innerHTML = html;
     wireMedia(root);
-    root.addEventListener('click', e => {
-      const b = e.target.closest('.tog'); if (!b) return;
-      const panel = document.getElementById(b.getAttribute('aria-controls'));
-      const open = b.getAttribute('aria-expanded') === 'true';
-      b.setAttribute('aria-expanded', !open); panel.hidden = open;
-    });
+    wireToggles(root);
+  }
+
+  /* ---------- dataset & benchmark ---------- */
+  function renderDatasets() {
+    const root = $('#datasets'); if (!root) return;
+    const table = t => {
+      const num = v => /^[\d.\s%×-]+$/.test(v);
+      const left = t.columns.map((_, i) => !num(t.rows[0][i]));   // text columns are left-aligned, number columns right-aligned
+      return `<div class="tbl-wrap">${t.caption ? `<p class="cap">${esc(t.caption)}</p>` : ''}<table><thead><tr>${t.columns.map((c, i) => `<th${left[i] ? ' class="l"' : ''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>` +
+        t.rows.map(r => `<tr>${r.map((v, i) => `<td${left[i] ? ' class="l"' : ''}>${esc(v)}</td>`).join('')}</tr>`).join('') + '</tbody></table></div>';
+    };
+    root.innerHTML = (window.DATASETS || []).map(d => {
+      const links = [];
+      if (d.paper) links.push(['Paper', d.paper]);
+      if (d.project) links.push(['Project', d.project]);
+      if (d.code) links.push(['Code', 'https://github.com/' + d.code]);
+      (d.extra || []).forEach(x => links.push([x.label, x.url]));
+      const sections = (d.sections || []).map(sec => {
+        if (sec.list) return [sec.label, `<ul class="list">${sec.list.map(i => `<li>${md(i)}</li>`).join('')}</ul>`];
+        if (sec.tables) return [sec.label, sec.tables.map(table).join('')];
+        if (sec.figures) return [sec.label, sec.figures.map(f => `<figure><img src="${esc(f.image)}" alt="${esc(f.caption || '')}" loading="lazy"><figcaption>${md(f.caption || '')}</figcaption></figure>`).join('')];
+        if (sec.bibtex) return [sec.label, `<div class="bib"><button type="button" class="copy">Copy</button><pre>${esc(sec.bibtex)}</pre></div>`];
+        return null;
+      }).filter(Boolean);
+      return `<article class="paper dataset">
+        <div class="media${d.image ? '' : ' none'}">${d.image ? `<img src="${esc(d.image)}" alt="" loading="lazy">` : ''}</div>
+        <div><h3>${esc(d.title)}</h3>
+          <p class="venue">${esc(d.venue)} ${esc(d.year)}</p>
+          <p class="authors">${esc(d.authors)}</p>
+          <p class="blurb">${md(d.summary)}</p>
+          ${(d.stats || []).length ? `<ul class="stats">${d.stats.map(x => `<li><strong>${esc(x.value)}</strong><span>${esc(x.label)}</span></li>`).join('')}</ul>` : ''}
+          <p class="links">${links.map(([t, u]) => a(t, u)).join('')}</p>
+          ${togglesHTML(sections)}</div></article>`;
+    }).join('');
+    wireMedia(root); wireToggles(root);
   }
 
   /* ---------- teaching ---------- */
@@ -280,5 +324,6 @@
   if (page === 'people') renderPeople(true);
   if (page === 'team-only') renderPeople(false);
   if (page === 'teaching' || page === 'teaching-only') renderTeaching();
+  if (page === 'datasets') renderDatasets();
   if (page === 'join') renderJoin();
 })();
